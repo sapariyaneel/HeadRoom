@@ -1,0 +1,55 @@
+[package]
+name = "headroom"
+version = "1.0.0"
+edition = "2021"
+license = "GPL-3.0-only"
+description = "Headroom: a small, fast RAM cleaner for Windows 10 and 11"
+authors = ["Neel Sapariya"]
+build = "build.rs"
+
+[[bin]]
+name = "Headroom"
+path = "src/main.rs"
+test = false
+
+[dependencies]
+eframe = { version = "0.29.1", default-features = false, features = ["accesskit", "default_fonts", "wgpu"] }
+raw-window-handle = "0.6.2"
+# Direct3D 12 backend for eframe's wgpu renderer (egui-wgpu disables wgpu default backends).
+wgpu = { version = "22.1.0", default-features = false, features = ["dx12"] }
+serde_json = "1.0.128"
+windows-service = "0.7.0"
+winreg = "0.52.0"
+
+[dependencies.windows-sys]
+version = "0.59.0"
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Console",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_EventLog",
+    "Win32_System_IO",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_RemoteDesktop",
+    "Win32_System_ProcessStatus",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Controls",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[build-dependencies]
+winresource = "0.1.17"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = "s"

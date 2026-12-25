@@ -1,0 +1,15 @@
+# Rust build output
+/target/
+
+# Installer build output (publish installers as release assets, not in git)
+/installer/Output/
+
+# Local tooling
+.code-review-graph/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+Desktop.ini
